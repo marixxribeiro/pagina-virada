@@ -15,7 +15,7 @@ const livros = [
   {
     id: "torto-arado",
     titulo: "Torto Arado", autor: "Itamar Vieira Junior", ano: 2019,
-    cor: "#f26a3db", texto:"#22243b", genero: "Romance",
+    cor: "#f26a3d", texto:"#22243b", genero: "Romance",
     sobre: "Duas irmãs no sertão da Bahia e a relação delas com a terra onde vivem e trabalham."
   },
   {
@@ -35,7 +35,7 @@ const livros = [
 function criarCard(livro) {
     return `
     <div class="col">
-      <article class="card h-100 border-0 bg-transparent">
+      <article class="card h-100 border-0 bg-transparent pv-livro">
         <div class="pv-capa" style="--capa: ${livro.cor}; --capa-texto: ${livro.texto};">
           <span class="pv-capa-titulo">${livro.titulo}</span>
           <span class="pv-capa-autor">${livro.autor}</span>
@@ -43,13 +43,14 @@ function criarCard(livro) {
         <div class="card-body px-0">
           <h3 class="h6 fw-bold mb-1">${livro.titulo}</h3>
           <p class="text-body-secondary small mb-2">${livro.autor} · ${livro.ano}</p>
+          <span class="pv-genero">${livro.genero}</span>
+
 <button type="button" class="btn btn-link p-0 stretched-link"
         data-bs-toggle="modal" data-bs-target="#modal-livro"
         data-id="${livro.id}">
   Ver detalhes
 </button>
-          </p>
-          </div>
+        </div>
       </article>
     </div>
   `;
